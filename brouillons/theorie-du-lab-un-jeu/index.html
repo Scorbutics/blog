@@ -43,6 +43,8 @@ figure + p em{color:var(--muted);font-size:.92rem}
 li{margin:.25rem 0}
 footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 .draft{margin:1rem 0 2rem;padding:.7rem 1rem;border:1px dashed var(--accent);border-radius:6px;background:var(--quote);font-size:.92rem}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:1.6rem 0 .4rem}.shots img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:6px}
+.caption{color:var(--muted);font-size:.9rem;margin-top:.3rem}
 .todo{margin:1rem 0;padding:.5rem 1rem;border-left:3px solid #c07a10;background:var(--quote);font-size:.88rem;color:var(--muted)}
 </style>
 </head>
@@ -90,6 +92,13 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 
 <h2>3. Le jeu, et le point de départ</h2>
 <p>Le jeu, en quelques mots. C'est un jeu vu de dessus, dans un monde ouvert généré à partir d'une graine pour chaque sauvegarde, et presque infini : il se génère région par région pendant qu'on marche. Ce monde commence blanc, comme une feuille de papier, et se peint à mesure qu'on l'explore. Chaque région a sa saison, et la saison change ce qu'on peut traverser : l'eau gèle en hiver, les feuilles mortes cachent des objets en automne. On y voyage avec une équipe de créatures, qui se battent en temps réel quand on croise une créature sauvage : des attaques, des esquives, des coups qui se contrent.</p>
+<div class="shots">
+<img src="printemps.jpg" alt="Le village de départ, au printemps : des maisons, un chemin pavé, des herbes hautes" loading="lazy">
+<img src="campement.jpg" alt="Un campement de peintre au milieu d'un pré, entouré de papier encore blanc" loading="lazy">
+<img src="automne.jpg" alt="Une rive en automne, un champ, une falaise, le papier crayonné sur les bords" loading="lazy">
+<img src="hiver.jpg" alt="Une région en hiver sous la neige, bordée par le papier d'une frontière" loading="lazy">
+</div>
+<p class="caption">Le même monde, quatre régions et quatre saisons : le village de départ au printemps, un campement de peintre, une rive en automne, une frontière en hiver. Les bords blancs et crayonnés sont le papier : ce qui n'a pas encore été peint.</p>
 <p>Autour du point de départ, le monde est découpé en terres, séparées par des frontières de papier blanc. On les franchit par des passages, marqués par des pierres, qui s'ouvrent quand on a trouvé la bonne teinte. Certains passages entre deux terres sont des énigmes : il faut changer la saison d'un côté, actionner un levier de l'autre, dans le bon ordre. Les donjons sont générés eux aussi : plusieurs étages, des portes verrouillées, des clés, des salles d'énigmes, une grotte hantée par des spectres. Des orages traversent le monde et en effacent la peinture. Au sommet d'une tour, un combat de boss en trois actes se joue sous l'orage.</p>
 <p>Tout ça tourne à 60 images par seconde, en natif et dans un navigateur, sur un moteur et un langage de script que j'ai écrits moi-même. Beaucoup d'état, beaucoup de hasard, et des règles cachées dans des milliers de mondes possibles.</p>
 <p>Avant le skill, la carte de ce jeu disait ceci :</p>
