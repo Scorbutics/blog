@@ -88,8 +88,11 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 </tbody></table></div>
 <p>Laissés à eux-mêmes, les agents ne connaissent que le dernier barreau. agentic-toolsmith part de là : il cartographie ce que l'agent peut atteindre dans le projet, propose les labs qui manquent, les fait relire par l'humain, puis les construit et vérifie que chacun fonctionne pour de vrai avant de le déclarer livré.</p>
 
-<h2>3. Le point de départ</h2>
-<p>Avant le skill, la carte de mon jeu disait ceci :</p>
+<h2>3. Le jeu, et le point de départ</h2>
+<p>Le jeu, en quelques mots. C'est un jeu vu de dessus, dans un monde ouvert généré à partir d'une graine pour chaque sauvegarde, et presque infini : il se génère région par région pendant qu'on marche. Ce monde commence blanc, comme une feuille de papier, et se peint à mesure qu'on l'explore. Chaque région a sa saison, et la saison change ce qu'on peut traverser : l'eau gèle en hiver, les feuilles mortes cachent des objets en automne. On y voyage avec une équipe de créatures, qui se battent en temps réel quand on croise une créature sauvage : des attaques, des esquives, des coups qui se contrent.</p>
+<p>Autour du point de départ, le monde est découpé en terres, séparées par des frontières de papier blanc. On les franchit par des passages, marqués par des pierres, qui s'ouvrent quand on a trouvé la bonne teinte. Certains passages entre deux terres sont des énigmes : il faut changer la saison d'un côté, actionner un levier de l'autre, dans le bon ordre. Les donjons sont générés eux aussi : plusieurs étages, des portes verrouillées, des clés, des salles d'énigmes, une grotte hantée par des spectres. Des orages traversent le monde et en effacent la peinture. Au sommet d'une tour, un combat de boss en trois actes se joue sous l'orage.</p>
+<p>Tout ça tourne à 60 images par seconde, en natif et dans un navigateur, sur un moteur et un langage de script que j'ai écrits moi-même. Beaucoup d'état, beaucoup de hasard, et des règles cachées dans des milliers de mondes possibles.</p>
+<p>Avant le skill, la carte de ce jeu disait ceci :</p>
 <blockquote><p>« Le jeu en marche est hors de portée : il charge toujours la sauvegarde du dépôt, suivie par git, dans laquelle chaque lancement écrit. Ses logs atterrissent à la racine du dépôt, une erreur ouvre une boîte modale, et rien ne peut téléporter le joueur, lancer un combat ou faire une capture, sauf un humain au clavier. »</p></blockquote>
 <p>Pas de console, pas de warp, pas de démo, pas de sauvegarde d'état. Un seul agent pouvait lancer le jeu à la fois, et le hasard venait de <code>random_device</code>, donc rien ne se rejouait.</p>
 <p>La carte a été faite le 23 novembre, et ses quatre premiers jalons ont été livrés le jour même. Chacun est un ancêtre de la section 1, refait pour un agent :</p>
@@ -127,10 +130,10 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 <div class="table-wrap"><table>
 <thead><tr><th>Cas</th><th>Avant</th><th>Après</th><th>Ce qui se gagnait encore</th></tr></thead>
 <tbody>
-<tr><td>sortie d'un gouffre</td><td>16 s</td><td>2 s</td><td rowspan="3">une région lointaine générée à chaque cas, au lieu d'une seule fois dans la sauvegarde de départ</td></tr>
-<tr><td>premier croquis</td><td>13 s</td><td>2 s</td></tr>
-<tr><td>frontières de la fin</td><td>15 s</td><td>5 s</td></tr>
-<tr><td>passages fermés</td><td colspan="2">5 fois plus rapides</td><td>un chemin cherché à pied, au lieu d'être demandé au jeu</td></tr>
+<tr><td>remonter d'un gouffre</td><td>16 s</td><td>2 s</td><td rowspan="3">ces cas se jouent loin du départ : la région était générée à chaque cas, au lieu d'une seule fois dans la sauvegarde de départ</td></tr>
+<tr><td>la salle d'une énigme d'une autre terre</td><td>13 s</td><td>2 s</td></tr>
+<tr><td>les frontières de la fin du jeu</td><td>15 s</td><td>5 s</td></tr>
+<tr><td>vérifier qu'un passage est fermé</td><td colspan="2">5 fois plus rapides</td><td>un chemin cherché à pied, au lieu d'être demandé au jeu</td></tr>
 </tbody></table></div>
 <p>Aujourd'hui, mes 292 cas durent 2,5 s en médiane. Les parcours entiers existent toujours (un donjon traversé à pied, une nouvelle partie jouée par un bot), mais ils ne servent plus de filet de régression. Je l'ai appris à mes dépens : un jour, utiliser la passe complète comme filet m'a coûté six relances pour des régressions qui n'existaient pas. Ma vérification locale ne lance plus que les labs et les tests que les fichiers modifiés demandent, en une à deux minutes. Le coût d'une tâche dépend de ce qu'elle touche, plus de la taille du jeu.</p>
 
@@ -146,9 +149,11 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 
 <h2>8. Ce que ça a coûté, et les limites</h2>
 <p>Construire tous ces outils n'a pas ralenti le jeu. Sur les 469 commits faits depuis le 20 novembre, 48 seulement ne touchent que l'outillage. Les autres arrivent le plus souvent avec leur propre lab ou leur propre cas. Le rythme est passé d'une vingtaine de commits par jour à une soixantaine les jours suivant l'arrivée des parties chaudes et des labs. C'est un contexte, pas une preuve : un commit n'est pas une unité de productivité.</p>
+<p>Ce que ça m'a coûté à moi, c'est de l'attention. Même une fois les premiers outils en place, l'agent ne s'arrêtait jamais de lui-même. Plusieurs fois, je l'ai regardé tourner trop longtemps sur une tâche, et j'ai dû poser mon stylo pour lui demander pourquoi ça prenait autant de temps, et s'il ne lui manquait pas un outil. La première fois, cela a donné les cas des orages et la règle de la section 5. Deux jours plus tard, mes vérifications locales lançaient encore tout. Je lui ai demandé pourquoi elles prenaient toujours autant de temps, puis comment accélérer les cas. Il a mesuré, puis proposé de descendre les règles sous le jeu. Les trois actes du combat sur le toit de la tour, rejoués jusque-là en vraies parties à chaque vérification, sont devenus un test de script de 0,04 s. À chaque fois, l'outil manquant a été trouvé en quelques minutes. Il fallait seulement que quelqu'un pose la question.</p>
 <p>Les limites sont réelles. C'est un seul projet, avec un seul auteur, et plusieurs règles du skill viennent de lui : une règle écrite à partir d'un bug ne peut pas être testée honnêtement sur ce même bug. Les chiffres de la section 7 viennent de quelques essais seulement. Un jeu se prête aussi particulièrement bien aux labs, puisque ses règles sont souvent des fonctions de données et d'une graine. Et j'ai fait des erreurs en route : « c'est la charge de la machine » s'est révélé faux deux fois, quinze parties orphelines ont saturé la machine pendant 47 minutes, et un push est parti avec « 43 sur 45 » à l'écran. Chacune est devenue une règle.</p>
 
 <p class="todo">Fin provisoire, à réécrire de ma main.</p>
+<p>Une dernière chose, qui mériterait son propre article. Si j'ai dû poser mon stylo si souvent, c'est que l'agent ne le fait pas de lui-même. Les harnais actuels sont faits pour persister : relancer, réessayer, contourner, jusqu'à ce que ça passe. Rien en eux ne mesure le temps d'une boucle, ni ne pose la question « quel outil me manque ? » quand elle devient lente. Le besoin d'un skill comme toolsmith dit peut-être moins quelque chose de mes projets que de ces harnais : prendre du recul sur sa propre boucle devrait leur appartenir.</p>
 <p>Pour essayer :</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/Scorbutics/agentic-toolsmith/main/install.sh | bash</code></pre>
 <p>Ensuite, dans votre projet, <code>/toolsmith map</code> dresse la carte de ce que l'agent peut atteindre et des labs qui manquent, et <code>/toolsmith task "..."</code> fait de même avant une grosse fonctionnalité. Le code est sur <a href="https://github.com/Scorbutics/agentic-toolsmith">github.com/Scorbutics/agentic-toolsmith</a>.</p>
