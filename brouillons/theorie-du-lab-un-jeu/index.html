@@ -100,7 +100,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 <p>Dans agentic-toolsmith, c'est la colonne « sortir dans un lab » de sa grille de preuves : quatre niveaux (une unité, une pièce, une opération, un parcours) croisés avec trois façons de prouver (sortir dans un lab, témoigner de ce qui a été touché, entrer dans l'application vivante). Laissés à eux-mêmes, les agents ne remplissent qu'une case : l'application entière, en direct. Le skill cartographie le projet, propose les labs qui manquent, les fait relire par l'humain, puis les construit et les prouve.</p>
 
 <h2>3. Le terrain : un jeu temps réel</h2>
-<p><strong>Smash &amp; Dash</strong> est un fan game Pokémon avec des combats en temps réel, sur un moteur maison en C++ (ska), avec son propre langage de script, un monde généré, des donjons et une version web. Le code est écrit par des agents (Claude Code) sous ma direction.</p>
+<p><strong>Smash &amp; Dash</strong> est mon jeu, pour moi : de l'exploration et des combats de créatures en temps réel, sur un moteur maison en C++ (ska), avec son propre langage de script, un monde généré, des donjons et une version web. Le code est écrit par des agents (Claude Code) sous ma direction.</p>
 <p>Avant le skill, sa carte disait :</p>
 <blockquote><p>« Le jeu en marche est hors de portée : il charge toujours la sauvegarde <code>save1</code> du dépôt, une sauvegarde <strong>suivie par git</strong> dans laquelle chaque lancement écrit. Ses logs atterrissent à la racine du dépôt, une erreur ouvre une boîte modale, et rien ne peut téléporter le joueur, lancer un combat ou faire une capture, sauf un humain au clavier. »</p></blockquote>
 <p>Pas de console, pas de warp, pas de démo, pas de sauvegarde d'état. Aucun état ne se donnait : il fallait jouer. Un seul agent à la fois pouvait lancer le jeu, et le hasard venait de <code>random_device</code>.</p>
@@ -180,12 +180,12 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 <p>Un lab qui ne tourne qu'une fois à la fois n'est qu'à moitié un lab. Chaque outil du skill déclare s'il supporte le parallèle, et la carte commence par la liste des ressources partagées (qui écrit où, qui entre en collision).</p>
 <ul>
 <li><strong>L'isolation.</strong> Chaque partie a son dossier, sa copie de sauvegarde, ses logs, son écran virtuel ; la version web, son port et un navigateur neuf. On est passé de « 1 agent à la fois » à plusieurs parties côte à côte, et plusieurs worktrees.</li>
-<li><strong>Le lockstep d'<em>Age of Empires</em>.</strong> Les parties chaudes tournent à pas fixe, avec une graine, et le monde est écrit dans le pas qui le demande. La même partie, quelle que soit la charge de la machine. Deux passes de tous les cas : <strong>133/133, puis 132</strong>, et l'échec unique était un vrai bug du jeu (un Pokémon sauvage qui entrait d'une case dans le village de départ), pas du bruit.</li>
+<li><strong>Le lockstep d'<em>Age of Empires</em>.</strong> Les parties chaudes tournent à pas fixe, avec une graine, et le monde est écrit dans le pas qui le demande. La même partie, quelle que soit la charge de la machine. Deux passes de tous les cas : <strong>133/133, puis 132</strong>, et l'échec unique était un vrai bug du jeu (une créature sauvage qui entrait d'une case dans le village de départ), pas du bruit.</li>
 <li><strong>Les plus longs d'abord</strong>, pour que les parties finissent ensemble : tous les cas en 3 min au lieu de 6. Les goldens du générateur, par morceaux en parallèle : 25 min → 6,5 min.</li>
 </ul>
 
 <h2>11. Quand le lab ne voit pas : les yeux rendent du texte</h2>
-<p>Pour mesurer le skill, j'ai rejoué un vrai bug du jeu, <strong>avec et sans l'outillage</strong> : à partir du deuxième combat, le Pokémon du joueur est dessiné hors de l'écran (une texture partagée entre les sprites d'un même fichier). Le juge est le test du correctif, caché à l'agent.</p>
+<p>Pour mesurer le skill, j'ai rejoué un vrai bug du jeu, <strong>avec et sans l'outillage</strong> : à partir du deuxième combat, la créature du joueur est dessinée hors de l'écran (une texture partagée entre les sprites d'un même fichier). Le juge est le test du correctif, caché à l'agent.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Ce qu'on donne à l'agent</th><th>Avec outillage</th><th>Sans</th></tr></thead>
 <tbody>
