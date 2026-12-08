@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Brouillon — La théorie du lab : un jeu</title>
+<meta name="description" content="Un agent qui doit jouer pour atteindre un état perd son temps à chaque essai. La théorie du lab : sortir la pièce là où son état se donne. Premier épisode, un jeu temps réel.">
+<style>
+:root{
+  --bg:#fdfdfc; --fg:#1b2227; --muted:#5b676d; --rule:#dfe4e4; --code-bg:#f2f4f4;
+  --accent:#2a6fbf; --quote:#eef3f8;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12181b; --fg:#e2e8ea; --muted:#99a6ab; --rule:#2a353a; --code-bg:#1b2428;
+  --accent:#6aa8ee; --quote:#18232b;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 16px 4rem}
+.back,.section{font-size:.9rem}
+.section{color:var(--muted)}
+a{color:var(--accent)}
+h1{font-size:2rem;line-height:1.25;margin:1.2rem 0 .4rem}
+h2{font-size:1.45rem;line-height:1.3;margin:2.6rem 0 .8rem;padding-top:.4rem}
+h3{font-size:1.15rem;margin:2rem 0 .6rem}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:2rem}
+hr{border:0;border-top:1px solid var(--rule);margin:2.5rem 0}
+blockquote{margin:1.2rem 0;padding:.6rem 1rem;background:var(--quote);border-left:3px solid var(--accent);color:var(--muted)}
+blockquote p{margin:.3rem 0}
+code{font:.86em/1.5 ui-monospace,"IBM Plex Mono",Menlo,Consolas,monospace;background:var(--code-bg);padding:.1em .3em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--code-bg);padding:.9rem 1rem;border-radius:6px;overflow-x:auto;line-height:1.45}
+pre code{background:none;padding:0;overflow-wrap:normal;font-size:.82rem}
+.table-wrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;font-size:.88rem;min-width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--rule)}
+figure{margin:1.6rem 0 .4rem}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:6px}
+figure + p em{color:var(--muted);font-size:.92rem}
+li{margin:.25rem 0}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
+.draft{margin:1rem 0 2rem;padding:.7rem 1rem;border:1px dashed var(--accent);border-radius:6px;background:var(--quote);font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="/">← blog.bulgarelli.dev</a> · <span class="section">Brouillons</span>
+<article>
+<h1>La théorie du lab : un jeu</h1>
+<p class="meta">Brice Bulgarelli · brouillon du 8 décembre 2026 · épisode 1 sur 2</p>
+<p class="draft"><strong>Brouillon.</strong> Première version, non publiée : le texte et les chiffres peuvent encore changer. Merci de ne pas la diffuser sans me demander.</p>
+
+<p>Demandez à un agent de corriger un bug qui n'apparaît qu'au niveau 8 d'un jeu, ou sur l'écran de paiement d'un site après connexion. Il lui faut d'abord <strong>atteindre cet état</strong>.</p>
+<p>S'il n'a aucun moyen direct d'y arriver, l'agent n'abandonne pas. Il insiste, beaucoup. Sur un site, il ouvre un navigateur Playwright, se connecte, clique de page en page. Sur un jeu, il simule le clavier et la souris et <strong>joue</strong> jusqu'au niveau 8. Puis il modifie une ligne, et recommence depuis le début, parce que rien de ce chemin n'est gardé.</p>
+<p>C'est pire qu'un agent qui abandonne. Un abandon se voit tout de suite. Ces détours coûtent des minutes à <strong>chaque tour</strong>, et leur résultat dépend de la chance.</p>
+<p>Cette série défend une idée simple, que j'appelle la <strong>théorie du lab</strong> :</p>
+<blockquote><p><strong>On n'atteint pas un état, on sort la pièce là où son état se donne.</strong></p></blockquote>
+<p>Deux épisodes, deux terrains où atteindre un état coûte cher :</p>
+<ul>
+<li><strong>Un jeu</strong> (cet article) : un jeu temps réel, plein de hasard, d'état et d'écrans qu'on ne peut pas lire.</li>
+<li><strong>Un site web</strong> (le prochain) : des écrans derrière des connexions, des données et des appels réseau, avec motu.</li>
+</ul>
+<p>Pour les deux, l'outil qui applique la théorie est le même : <a href="https://github.com/Scorbutics/agentic-toolsmith">agentic-toolsmith</a>, un skill qui fait de l'agent le forgeron (<em>toolsmith</em>) de son projet.</p>
+
+<h2>1. Les développeurs de jeux connaissent ce problème depuis 40 ans</h2>
+<p>Pour tester le niveau 8, aucun développeur de jeu ne rejoue les sept premiers. Le problème de « l'état à atteindre » est vieux comme le jeu vidéo, et ses solutions sont devenues célèbres :</p>
+<ul>
+<li><strong>Les codes de triche étaient des outils de test.</strong> Le Konami Code serait né en 1986 sur le portage NES de <em>Gradius</em> : son développeur, Kazuhisa Hashimoto, trouvait le jeu trop difficile pour le tester, et s'est donné tous les bonus d'un coup. Un état qui <strong>se donne</strong> au lieu de se gagner.</li>
+<li><strong>Le mode dieu, le noclip, le warp.</strong> <em>Doom</em> (1993) : <code>IDDQD</code> pour être invincible, <code>IDCLIP</code> pour traverser les murs, <code>IDCLEV</code> pour aller directement à un niveau. Les menus de sélection de niveau, le debug mode de <em>Sonic</em> pour poser des objets.</li>
+<li><strong>La console développeur.</strong> <em>Quake</em> (1996) et sa console sous la touche <code>~</code> : <code>map</code>, <code>god</code>, <code>give</code>. Puis Source (<code>sv_cheats 1</code>, <code>host_timescale</code> pour accélérer le temps), les jeux Bethesda (<code>coc</code> pour se téléporter, <code>player.additem</code>), <em>Minecraft</em> (<code>/tp</code>, <code>/gamemode</code>).</li>
+<li><strong>Rejouer à l'identique.</strong> Les démos de <em>Doom</em> n'enregistrent que les touches : le moteur, déterministe, rejoue la partie. Le <em>lockstep</em> d'<em>Age of Empires</em> (« 1500 archers sur un modem 28.8 ») n'envoie que les ordres : chaque machine simule la même partie, au même pas.</li>
+<li><strong>Les sauvegardes d'état</strong> des émulateurs : revenir exactement au même instant, autant de fois qu'on veut.</li>
+<li><strong>Les éditeurs de niveaux et les mods</strong> : une salle vide où l'on pose ce que l'on veut tester.</li>
+</ul>
+<p>Tout ce dont un agent a besoin est déjà là, en germe. Mais ces outils ont été faits <strong>pour des mains et des yeux humains</strong> : une touche, un menu, un écran à regarder. Un agent a besoin des mêmes choses sous forme de <strong>commandes qui répondent en texte</strong>.</p>
+<p>C'est pour ça que le jeu est le premier épisode : c'est le terrain où la théorie a le plus d'ancêtres, et où leur absence coûte le plus cher.</p>
+
+<h2>2. La théorie</h2>
+<p>Un lab, c'est un endroit hors du parcours normal de l'application où une pièce est vérifiée <strong>dans un état donné</strong>, plutôt que gagné. La théorie tient en six règles :</p>
+<ol>
+<li><strong>Un état se donne, il ne se gagne pas.</strong> Le niveau 8, l'équipe niveau 50, la porte fermée : une commande, pas une partie.</li>
+<li><strong>Le hasard se donne aussi.</strong> Une graine par vérification. Un test qui échoue « par hasard » n'est jamais relancé « pour être sûr » : on lui donne sa graine ou son état.</li>
+<li><strong>Un lab coûte le même prix quel que soit le contenu.</strong> Un test qui joue l'application coûte plus cher à chaque niveau, chaque donjon, chaque écran ajouté. Un lab, non.</li>
+<li><strong>Un lab n'est cru qu'après avoir échoué exprès.</strong> On casse la règle volontairement : s'il ne le voit pas, il ne prouve rien.</li>
+<li><strong>L'application vivante ne vérifie que le câblage.</strong> Les règles vont dans les labs. La partie réelle confirme seulement que la pièce est bien branchée, en un cas court.</li>
+<li><strong>Les yeux rendent du texte.</strong> Ce que le lab montre doit pouvoir être lu par l'agent, pas seulement dessiné.</li>
+</ol>
+<p>Ces règles donnent une <strong>échelle</strong>, du moins cher au plus cher. Une vérification descend toujours au barreau le plus bas qui suffit :</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Barreau</th><th>Ce qui tourne</th><th>Ce qu'il prouve</th><th>Quand</th></tr></thead>
+<tbody>
+<tr><td><strong>Le lab pur</strong></td><td>la règle seule, sans l'application</td><td>la règle, sur des milliers de cas</td><td>à chaque changement</td></tr>
+<tr><td><strong>La salle chaude</strong></td><td>l'application déjà lancée, la pièce posée dans une salle vide</td><td>la pièce dans le vrai moteur</td><td>quand on travaille sur la pièce</td></tr>
+<tr><td><strong>Le cas</strong></td><td>un morceau de parcours, depuis un état donné</td><td>le câblage d'une fonctionnalité</td><td>quand on travaille sur la fonctionnalité</td></tr>
+<tr><td><strong>Le parcours entier</strong></td><td>l'application de bout en bout, comme un joueur</td><td>que tout tient ensemble</td><td>avant un push, ou chaque jour</td></tr>
+</tbody></table></div>
+<p>Dans agentic-toolsmith, c'est la colonne « sortir dans un lab » de sa grille de preuves : quatre niveaux (une unité, une pièce, une opération, un parcours) croisés avec trois façons de prouver (sortir dans un lab, témoigner de ce qui a été touché, entrer dans l'application vivante). Laissés à eux-mêmes, les agents ne remplissent qu'une case : l'application entière, en direct. Le skill cartographie le projet, propose les labs qui manquent, les fait relire par l'humain, puis les construit et les prouve.</p>
+
+<h2>3. Le terrain : un jeu temps réel</h2>
+<p><strong>Smash &amp; Dash</strong> est un fan game Pokémon avec des combats en temps réel, sur un moteur maison en C++ (ska), avec son propre langage de script, un monde généré, des donjons et une version web. Le code est écrit par des agents (Claude Code) sous ma direction.</p>
+<p>Avant le skill, sa carte disait :</p>
+<blockquote><p>« Le jeu en marche est hors de portée : il charge toujours la sauvegarde <code>save1</code> du dépôt, une sauvegarde <strong>suivie par git</strong> dans laquelle chaque lancement écrit. Ses logs atterrissent à la racine du dépôt, une erreur ouvre une boîte modale, et rien ne peut téléporter le joueur, lancer un combat ou faire une capture, sauf un humain au clavier. »</p></blockquote>
+<p>Pas de console, pas de warp, pas de démo, pas de sauvegarde d'état. Aucun état ne se donnait : il fallait jouer. Un seul agent à la fois pouvait lancer le jeu, et le hasard venait de <code>random_device</code>.</p>
+
+<h2>4. Le socle : la console, le warp, la démo</h2>
+<p>Avant les labs, il faut que le jeu lui-même puisse <em>donner</em> un état. La carte est faite le 23 novembre ; ses quatre jalons sont livrés le jour même, chacun prouvé :</p>
+<div class="table-wrap"><table>
+<thead><tr><th>L'ancêtre</th><th>Pour l'agent</th><th>Preuve</th></tr></thead>
+<tbody>
+<tr><td>la sauvegarde d'état</td><td><code>tools/sad-run up a1 --save save1</code> : le jeu dans son propre dossier, depuis une copie de sauvegarde</td><td>le md5 de chaque fichier de sauvegarde, avant et après une partie qui se téléporte, combat et sauvegarde : identique</td></tr>
+<tr><td>la console de <em>Quake</em></td><td><code>ska-console eval '...'</code> : du script évalué dans le jeu en marche, une réponse en texte</td><td>—</td></tr>
+<tr><td><code>IDCLEV</code>, le mode dieu</td><td><code>warp.miniska</code>, <code>battle.miniska</code>, <code>Party.setLevel</code>, <code>Bag.add</code></td><td>un combat de 82 s joué de bout en bout, aucune touche pressée</td></tr>
+<tr><td>la démo de <em>Doom</em></td><td><code>--seed 7 --fixed-step</code></td><td>deux parties : 4736 pas chacune, <strong>968 lignes de trace identiques</strong> ; graine 8 : un autre combat</td></tr>
+</tbody></table></div>
+<pre><code>$ ska-console run tools/agent/warp.miniska w_room_10127_9882 11 8
+{"ok": true, "value": "w_room_10127_9882 (11,8)", "frames": 30}</code></pre>
+<p>Ce socle n'est pas encore un lab : c'est la porte d'entrée. Les barreaux suivants s'appuient dessus.</p>
+
+<h2>5. Barreau 1 : le lab pur</h2>
+<p>La plupart des règles d'un jeu n'ont pas besoin du jeu. Un donjon est-il finissable ? Une frontière fuit-elle ? Un combat de boss se termine-t-il dans chaque cas ? Ce sont des fonctions de données, qu'on peut sortir du moteur et vérifier à la chaîne.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Lab</th><th>Ce qu'il vérifie, sans lancer le jeu</th><th>Échelle</th></tr></thead>
+<tbody>
+<tr><td><code>dungeon-lab</code></td><td>chaque donjon finissable, et sans contournement</td><td><strong>1000 donjons en 17,8 s</strong></td></tr>
+<tr><td><code>sad_dungeon</code></td><td>le plan de chaque donjon peut être terminé</td><td><strong>20 000 graines</strong></td></tr>
+<tr><td><code>border-lab check</code></td><td>les frontières du monde : aucune fuite, chaque région atteignable</td><td><strong>200 mondes en 1,5 min</strong></td></tr>
+<tr><td><code>sad_etudes</code></td><td>les énigmes de passage, explorées sur (case, saison, levier)</td><td><strong>110 énigmes de 24 mondes en 35 s</strong></td></tr>
+<tr><td><code>roof_test</code></td><td>chaque acte et chaque fin d'un combat de boss scripté, avec un faux moteur</td><td><strong>0,04 s</strong></td></tr>
+<tr><td>les goldens du générateur</td><td>le monde généré, morceau par morceau, en cache</td><td><strong>0,1 s</strong> si rien n'a changé (25 min avant)</td></tr>
+<tr><td><code>odds --players</code></td><td>l'équilibrage, par des joueurs de test (attaquant, esquiveur, punisseur...)</td><td><strong>720 combats en 5 min</strong></td></tr>
+</tbody></table></div>
+<p>Ce que ces labs ont trouvé, et qu'aucune partie jouée n'aurait trouvé :</p>
+<ul>
+<li><strong>110 mondes sur 190</strong> posaient une pierre de passage au mauvais endroit. On ne joue jamais 190 mondes.</li>
+<li>Des cas joués qui <strong>passaient sur un timeout</strong> : l'agent marchait vers un passage pour constater qu'il était fermé, abandonnait après sa limite, et le test passait. Il ne prouvait rien. La règle passée dans un lab, ces marches ont disparu et les cas sont devenus 6 à 7 fois plus rapides (28 s → 4 s).</li>
+<li>Un équilibrage <strong>mesuré, pas deviné</strong> : avec la nouvelle esquive, esquiver chaque attaque passe de 88 % à 73 % de victoires, sur 720 combats.</li>
+<li>Un refactoring (le contenu des donjons passé du C++ à des fichiers de données) prouvé <strong>octet pour octet sur 1500 graines par thème</strong>.</li>
+</ul>
+<p>Et la règle 4 : chacun de ces labs a d'abord été cassé exprès (un passage cassé, un barrage laissé ouvert, des escaliers fermés) pour vérifier qu'il le voit.</p>
+
+<h2>6. Barreau 2 : la salle chaude</h2>
+<p>Certaines pièces ont besoin du vrai moteur : une énigme qu'on résout à pied, un donjon avec sa physique. On ne relance pas le jeu pour autant. On garde des parties <strong>chaudes</strong> (déjà lancées, scripts rechargés à chaud) et on pose la pièce dans une salle vide, comme dans un éditeur de niveaux.</p>
+<ul>
+<li><code>tools/room tides:5</code> : une énigme posée dans une salle vide, résolue à pied par le jeu lui-même : <strong>0,3 s</strong>, 150 énigmes en 9 s.</li>
+<li><code>tools/dungeon-put fleche:3</code> : un donjon entier généré et posé en 2 s, le joueur à l'intérieur ; puis parcouru en 5 à 30 s.</li>
+<li>Un « walker » : le joueur conduit par le jeu sur sa vraie physique (<code>Walker.to(x, y)</code>), au lieu de touches simulées. Il a parcouru 30 donjons sur 30, et trouvé deux chemins qui passaient des portes fermées.</li>
+</ul>
+
+<h2>7. Barreau 3 : le cas</h2>
+<p>Un cas vérifie le câblage d'une fonctionnalité dans le vrai jeu, depuis un état donné. Pour qu'il reste un lab et pas une partie, il obéit aux mêmes règles :</p>
+<ul>
+<li><strong>Son état se donne</strong> : <code>Save.restore("warm")</code> remet la sauvegarde avant chaque cas (l'équipe, le sac, les variables, le monde peint). Cela a fait disparaître une série d'échecs « au hasard » qui étaient des fuites d'un cas vers le suivant : une équipe laissée sans attaque contre les spectres, une récompense qui ouvrait toutes les frontières.</li>
+<li><strong>Son hasard se donne</strong> : chaque cas a sa graine, tirée de son nom. Un échec se rejoue seul : <code>tools/case &lt;nom&gt;:&lt;graine&gt;</code>.</li>
+<li><strong>Son temps se donne</strong> : 30 pas de logique par image (<code>speed 30</code>, le <code>host_timescale</code> de Source), environ 25 fois plus vite.</li>
+</ul>
+<p>Aujourd'hui : <strong>292 cas, durée médiane 2,5 s</strong>, 199 sous les 5 secondes.</p>
+
+<h2>8. Barreau 4 : le parcours entier, rarement</h2>
+<p>Un donjon traversé à pied de l'entrée à la sortie (2 min), une nouvelle partie jouée par un bot (10 à 30 s par graine) : ils existent, mais ils ne servent plus de filet de régression. Ils tournent avant un push, ou une fois par jour.</p>
+<p>J'ai appris cette règle à mes dépens : utiliser la passe complète de tous les cas comme filet de régression a coûté, un jour, environ six relances pour des régressions qui n'existaient pas. Le coût d'un parcours grossit avec le contenu du jeu. Celui d'un lab, non.</p>
+<p>=&gt; <code>tools/check</code> ne lance que les labs et les tests que les fichiers modifiés demandent : une à deux minutes. Le coût d'une tâche dépend de ce qu'elle touche, plus de la taille du jeu.</p>
+
+<h2>9. Trouver le lab qui manque : chronométrer la boucle</h2>
+<p>Comment savoir quel lab construire ? En mesurant. Avant une grosse fonctionnalité, on chronomètre une fois chaque étape de sa boucle : modifier, atteindre l'état, voir, savoir si c'est juste. Une étape sans commande, de plus de 10 secondes environ, ou qui dépend de la chance, est un lab manquant.</p>
+<p>C'est le jeu qui a appris cette règle au skill. Pendant le développement des orages : <strong>41 des 49 minutes</strong> de la session passées à attendre, parce que la vérification était un long scénario aléatoire rejoué en entier. Découpé en cas, chacun avec son état et sa graine, dans des parties chaudes : <strong>100 s → 4 s</strong>. La règle est entrée dans le projet le jour même, puis dans le skill (« time the loop » : chaque outil proposé porte le temps d'aujourd'hui et le temps visé).</p>
+<p>Ensuite, mesurer où chaque cas passe son temps (<code>tools/case --profile</code>) a trouvé ce qui restait à donner au lieu de gagner :</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Cas</th><th>Avant</th><th>Après</th><th>Ce qui se gagnait encore</th></tr></thead>
+<tbody>
+<tr><td>sortie d'un gouffre</td><td>16 s</td><td>2 s</td><td rowspan="3">une région lointaine générée à chaque cas ; désormais donnée dans la sauvegarde de base</td></tr>
+<tr><td>premier croquis</td><td>13 s</td><td>2 s</td></tr>
+<tr><td>frontières de la fin</td><td>15 s</td><td>5 s</td></tr>
+<tr><td>passages fermés</td><td colspan="2">5 fois plus rapides</td><td>un chemin cherché à pied ; désormais demandé au jeu</td></tr>
+</tbody></table></div>
+
+<h2>10. Les labs en parallèle</h2>
+<p>Un lab qui ne tourne qu'une fois à la fois n'est qu'à moitié un lab. Chaque outil du skill déclare s'il supporte le parallèle, et la carte commence par la liste des ressources partagées (qui écrit où, qui entre en collision).</p>
+<ul>
+<li><strong>L'isolation.</strong> Chaque partie a son dossier, sa copie de sauvegarde, ses logs, son écran virtuel ; la version web, son port et un navigateur neuf. On est passé de « 1 agent à la fois » à plusieurs parties côte à côte, et plusieurs worktrees.</li>
+<li><strong>Le lockstep d'<em>Age of Empires</em>.</strong> Les parties chaudes tournent à pas fixe, avec une graine, et le monde est écrit dans le pas qui le demande. La même partie, quelle que soit la charge de la machine. Deux passes de tous les cas : <strong>133/133, puis 132</strong>, et l'échec unique était un vrai bug du jeu (un Pokémon sauvage qui entrait d'une case dans le village de départ), pas du bruit.</li>
+<li><strong>Les plus longs d'abord</strong>, pour que les parties finissent ensemble : tous les cas en 3 min au lieu de 6. Les goldens du générateur, par morceaux en parallèle : 25 min → 6,5 min.</li>
+</ul>
+
+<h2>11. Quand le lab ne voit pas : les yeux rendent du texte</h2>
+<p>Pour mesurer le skill, j'ai rejoué un vrai bug du jeu, <strong>avec et sans l'outillage</strong> : à partir du deuxième combat, le Pokémon du joueur est dessiné hors de l'écran (une texture partagée entre les sprites d'un même fichier). Le juge est le test du correctif, caché à l'agent.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ce qu'on donne à l'agent</th><th>Avec outillage</th><th>Sans</th></tr></thead>
+<tbody>
+<tr><td>le diagnostic (« comme si un sprite était réutilisé »)</td><td><strong>2/2</strong>, environ moitié moins de tours et de coût</td><td>1/2</td></tr>
+<tr><td>le symptôme seul</td><td>0/2 : atteint l'état en 44 et 84 commandes</td><td>0/2 : relance le jeu 13 et 25 fois sous son propre écran virtuel, modifie les sauvegardes du dépôt</td></tr>
+</tbody></table></div>
+<p>Sans outils, l'agent a fait exactement ce que décrit l'introduction : il a joué, encore et encore. Avec, il <em>atteint</em> le deuxième combat sans peine, mais il ne trouve pas non plus : la vue de debug qui affichait le seul chiffre utile le <strong>dessinait</strong> à l'écran, et aucun script ne pouvait le lire.</p>
+<p>=&gt; La règle 6 vient de là : une vue de debug proche d'un symptôme doit être interrogeable en texte.</p>
+
+<h2>12. Ce que ça a coûté</h2>
+<ul>
+<li>Sur les 469 commits du jeu depuis le 20 novembre, <strong>48 seulement ne touchent que l'outillage</strong> (environ 10 %).</li>
+<li><strong>348</strong> touchent à <code>tools/</code> ou <code>tests/</code> : la plupart des fonctionnalités arrivent avec leur propre lab ou leur propre cas.</li>
+<li>Le rythme : une vingtaine de commits par jour avant les salles chaudes et les labs, puis <strong>60, 67 et 64</strong> les 1er, 2 et 3 décembre, avec les frontières du monde, les énigmes de passage, une grotte hantée, un lac gelé. C'est un contexte, pas une preuve : le nombre de commits n'est pas de la productivité.</li>
+</ul>
+
+<h2>13. Limites</h2>
+<ul>
+<li><strong>Un projet, un auteur.</strong> Smash &amp; Dash est mon projet, et plusieurs règles du skill en viennent. Une règle écrite à partir d'un bug ne peut pas être testée honnêtement sur ce même bug.</li>
+<li><strong>Un jeu se prête bien aux labs.</strong> Ses règles sont souvent des fonctions pures de données et d'une graine. Le prochain épisode teste la théorie là où c'est moins évident : un site web.</li>
+<li><strong>Les évaluations du skill sont petites.</strong> Sur six dépôts publics, avec et sans le skill : 211 comportements attendus sur 216 contre 112. Mais le premier jalon proposé change encore d'une exécution à l'autre, et sur des bugs bien spécifiés, couverts par les tests normaux, l'outillage n'apporte rien (24/24 sans lui).</li>
+<li><strong>Des erreurs en chemin, devenues des règles.</strong> « C'était la charge de la machine » s'est révélé faux deux fois. Quinze parties orphelines ont saturé la machine 47 minutes. Un push est parti avec « 43 sur 45 » à l'écran.</li>
+<li><strong>Testé surtout avec Claude Code.</strong> Le support de GitHub Copilot suit sa documentation mais n'est pas encore testé.</li>
+</ul>
+
+<h2>14. À vos tests</h2>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/Scorbutics/agentic-toolsmith/main/install.sh | bash</code></pre>
+<p>Puis, dans votre projet :</p>
+<ul>
+<li><code>/toolsmith map</code> : la carte de l'application, les labs qui manquent, une feuille de route à relire.</li>
+<li><code>/toolsmith task "..."</code> : avant une grosse fonctionnalité, les labs qui rendraient sa boucle courte.</li>
+<li><code>/toolsmith want "..."</code> : une capacité précise, conçue proprement.</li>
+</ul>
+<p>Le dépôt : <a href="https://github.com/Scorbutics/agentic-toolsmith">github.com/Scorbutics/agentic-toolsmith</a>.</p>
+<p><strong>Prochain épisode : la théorie du lab, un site web.</strong> Des écrans derrière une connexion, des données, des appels réseau : comment motu sort chaque écran dans un lab où son état se donne.</p>
+<p><em>Le code a été écrit avec Claude Code sous ma direction.</em></p>
+
+</article>
+<footer><a href="/">← Retour au blog</a></footer>
+</main>
+</body>
+</html>
