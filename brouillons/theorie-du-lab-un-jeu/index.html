@@ -81,13 +81,14 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 </ol>
 <p>On en tire une échelle. Une vérification descend toujours au barreau le plus bas qui suffit :</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Barreau</th><th>Ce qui tourne</th><th>Ce qu'il prouve</th><th>Quand</th></tr></thead>
+<thead><tr><th>Barreau</th><th>Ce qu'on emporte du jeu</th><th>Exemple dans le jeu</th><th>Ce qu'il prouve</th></tr></thead>
 <tbody>
-<tr><td>Le lab pur</td><td>la règle seule, sans l'application</td><td>la règle, sur des milliers de cas</td><td>à chaque changement</td></tr>
-<tr><td>La salle chaude</td><td>l'application déjà lancée, la pièce posée dans une salle vide</td><td>la pièce dans le vrai moteur</td><td>quand on travaille sur la pièce</td></tr>
-<tr><td>Le cas</td><td>un bout de parcours, depuis un état donné</td><td>le câblage d'une fonctionnalité</td><td>quand on travaille sur la fonctionnalité</td></tr>
-<tr><td>Le parcours entier</td><td>l'application de bout en bout, comme un joueur</td><td>que tout tient ensemble</td><td>avant un push, ou une fois par jour</td></tr>
+<tr><td>Le lab sans le jeu</td><td>rien : la règle et ses données</td><td>1000 donjons générés, parcourus comme un graphe</td><td>la règle, sur toute une population</td></tr>
+<tr><td>Le lab dans le jeu</td><td>le vrai moteur, une salle vide</td><td>une énigme posée et résolue à pied en 0,3 s</td><td>la pièce dans le vrai moteur</td></tr>
+<tr><td>Le cas</td><td>le vrai jeu, depuis un état donné</td><td>les passages d'une frontière, depuis une sauvegarde restaurée</td><td>le câblage d'une fonctionnalité</td></tr>
+<tr><td>Le parcours</td><td>tout, et l'état se gagne</td><td>un donjon traversé à pied de l'entrée à la sortie</td><td>que tout tient ensemble</td></tr>
 </tbody></table></div>
+<p>Les trois premiers barreaux sont des labs : l'état s'y donne. Ils diffèrent par ce qu'on emporte du jeu. Le premier ressemble à un test unitaire, mais n'en est pas un : un test unitaire vérifie un exemple écrit à la main ; ce lab vérifie une règle sur une population entière, mille donjons, deux cents mondes, et n'est cru qu'après avoir échoué exprès. Le deuxième est ce que les développeurs de jeux appellent un niveau de test : une salle vide, le vrai moteur, la pièce posée au milieu. Seul le dernier barreau n'est pas un lab : l'état s'y gagne, et c'est pour ça qu'il coûte de plus en plus cher.</p>
 <p>Laissés à eux-mêmes, les agents ne connaissent que le dernier barreau. agentic-toolsmith part de là : il cartographie ce que l'agent peut atteindre dans le projet, propose les labs qui manquent, les fait relire par l'humain, puis les construit et vérifie que chacun fonctionne pour de vrai avant de le déclarer livré.</p>
 
 <h2>3. Le jeu, et le point de départ</h2>
