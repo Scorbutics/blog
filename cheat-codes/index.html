@@ -56,7 +56,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 <p>I have always wanted to create my own game engine. This is how my software engineering story started, as probably many of you reading this.</p>
 <p>It stayed like this for 8 years. Until... AI arrived.</p>
 <p>Going back, digging in the cemetery of my projects, and reviving this old engine was creating a painful conflict in my own body and mind: it was in a way, accepting that I have been defeated by AI on creating this engine and this game, knowing that despite I would sincerely be able to fill the last technical gaps by myself, I would have needed another whole life to do so and much more sacrifices.</p>
-<p>After this stage of acceptation, I finally started to use AI on my old abandonned homemade game engine "ska engine" that leaded to a creature catching game called "SmashAndDash".</p>
+<p>After this stage of acceptation, I finally started to use AI on my old abandoned homemade game engine "ska engine" that leaded to a creature catching game called "SmashAndDash".</p>
 <p>And at first it blew my mind.</p>
 <h2>The acceptation - how AI can do things that you will never be able to, and that's fine</h2>
 <p>Humans have taste, wills, wishes, experience, intuition, and most importantly, creativity.</p>
@@ -71,14 +71,14 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 <p>Replicating a battle was terribly painful, and the agent never gave up. It's almost funny now, reading the transcripts of the session, realising that all of those game runs were wasted...</p>
 <p>Is it specific to the game industry? I don't think so. I think games are the perfect example of it, and how you can trick an agent doing nonsense easily with the current harnesses available out (Claude Code, Codex, Cursor...). But it's the same thing with a website, in a smaller measure.</p>
 <p>Everything is related to "state", and how stateful a run is needed. A game is all about state at a certain time, and incremental evolution.</p>
-<p>Let's think about this idea: if an agent was able to inject the exact piece of memory block in your process to reproduce your bug, why would it use any of the ?</p>
+<p>Let's think about this idea: if an agent was able to inject the exact piece of memory block in your process to reproduce your bug, why would it use any of the previous runs?</p>
 <p>Just flash it in your process, run the game loop step once, snapshot the state back =&gt; that's it, you transformed your flow from a recurring mathematics system that needed all the N - 1 executions to a one that jumps directly to N.</p>
 <p>You don't REACH a state, you SET it.</p>
 <h2>What about cheat codes?</h2>
 <p>Is this idea new? No way. Game developers used to have a lot of similar tricks. There is nothing new in there.</p>
 <p>Back in the days, Konami Code is born around 1986 on the game "Gradius" on NES: his developer, Kazuhisa Hashimoto, thought that the game was too difficult to test it easily, so he gave him all the bonus in one easy manipulation.</p>
 <p>He set the state, and didn't reach it.</p>
-<p>"Doom" followed in 1993 with his famous <code>IDDQD</code> combination that gave invicibility (the famous god mode you can find in a lot of games now), <code>IDCLIP</code> to go through walls (also found under "noclip") and <code>IDCLEV</code> to jump to a specific level.</p>
+<p>"Doom" followed in 1993 with his famous <code>IDDQD</code> combination that gave invincibility (the famous god mode you can find in a lot of games now), <code>IDCLIP</code> to go through walls (also found under "noclip") and <code>IDCLEV</code> to jump to a specific level.</p>
 <p>"Quake" (and all Quake based games that made my childhood) did something I found really clever and powerful: they introduced the dev console under the key <code>~</code>.</p>
 <p>And those are only public-facing tools: even more technically creative ones are for example "Doom" demos that only records keys, and the fully deterministic engine would replay the game by a simple succession of timed keys. Extremely clever and cost efficient way to reproduce an exact game replay.</p>
 <p>Same for "Age of Empires" that brought the idea over network with its "lockstep": each network device simulate the game at the same step, only sending and receiving orders from the others.</p>
@@ -140,10 +140,10 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 <p>The first level checks a puzzle on a pure graph level. This is the base, and it can take huge load, like unit tests.</p>
 <p>The second level checks a puzzle on a game level. It is taking a bit more resources and could be a little more fragile, but it covers more.</p>
 <p>Then at the third level, we have the single use-case. 1 or 2 cases here maximum, it costs a lot to run and maintain.</p>
-<p>And finally, the last level is completely out of the lab notion. This step is done very sparcely, on CI runs or before a structural commit, and this is what you are actually doing manually when you are playing the game.</p>
+<p>And finally, the last level is completely out of the lab notion. This step is done very sparsely, on CI runs or before a structural commit, and this is what you are actually doing manually when you are playing the game.</p>
 <p>This pyramid is "testing by property" and deterministic simulation like FoundationDB / TigerBeetle already use, so it's nothing new. It's just applied on a different axis: the state in a game engine. On a classic test pyramid, the second-level lab is already an integration test, but our scale is different, it sorts states by their capability to be obtained vs to be earned.</p>
-<p>What is really new: agentic development context. A human team has self-conciousness about time constraints and therefore builds lowest levels before adding top level tests. That's why you always have to build "fail-fast" test first.</p>
-<p>Agents does not have this, they just build things and keep building on top, because harnesses are made to build more and more features, not a whole factory system that will be able to bring scalability and maintenability as primary goal over content.</p>
+<p>What is really new: agentic development context. A human team has self-consciousness about time constraints and therefore builds lowest levels before adding top level tests. That's why you always have to build "fail-fast" test first.</p>
+<p>Agents does not have this, they just build things and keep building on top, because harnesses are made to build more and more features, not a whole factory system that will be able to bring scalability and maintainability as primary goal over content.</p>
 <p>Your agent will run the game 10 times for a small text issue instead of triggering the dialog directly.</p>
 <p>I have built a skill (agentic-toolsmith) that brings a full map view of all the toolings that are made and might be missings around any project, from game to web. It helps on building them right after. This skill is deeply rooted with the lab notion.</p>
 <h2>A concrete use-case: short preview of my game</h2>
