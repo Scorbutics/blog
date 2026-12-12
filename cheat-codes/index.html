@@ -56,7 +56,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 <p>I have always wanted to create my own game engine. This is how my software engineering story started, as probably many of you reading this.</p>
 <p>It stayed like this for 8 years. Until... AI arrived.</p>
 <p>Going back, digging in the cemetery of my projects, and reviving this old engine was creating a painful conflict in my own body and mind: it was in a way, accepting that I have been defeated by AI on creating this engine and this game, knowing that despite I would sincerely be able to fill the last technical gaps by myself, I would have needed another whole life to do so and much more sacrifices.</p>
-<p>After this stage of acceptation, I finally started to use AI on my old abandoned homemade game engine "ska engine" that leaded to a creature catching game called "SmashAndDash".</p>
+<p>After this stage of acceptation, I finally started to use AI on my old abandoned homemade game engine "ska engine" that led to a creature catching game called "SmashAndDash".</p>
 <p>And at first it blew my mind.</p>
 <h2>The acceptation - how AI can do things that you will never be able to, and that's fine</h2>
 <p>Humans have taste, wills, wishes, experience, intuition, and most importantly, creativity.</p>
@@ -145,7 +145,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 <p>What is really new: agentic development context. A human team has self-consciousness about time constraints and therefore builds lowest levels before adding top level tests. That's why you always have to build "fail-fast" test first.</p>
 <p>Agents does not have this, they just build things and keep building on top, because harnesses are made to build more and more features, not a whole factory system that will be able to bring scalability and maintainability as primary goal over content.</p>
 <p>Your agent will run the game 10 times for a small text issue instead of triggering the dialog directly.</p>
-<p>I have built a skill (agentic-toolsmith) that brings a full map view of all the toolings that are made and might be missings around any project, from game to web. It helps on building them right after. This skill is deeply rooted with the lab notion.</p>
+<p>I have built a skill (agentic-toolsmith) that brings a full map view of all the toolings that are made and might be missing around any project, from game to web. It helps on building them right after. This skill is deeply rooted with the lab notion.</p>
 <h2>A concrete use-case: short preview of my game</h2>
 <p>Let's be descriptive, briefly:</p>
 <p>It's a top-down game, in an open world generated from a seed for each save, and almost infinite: it generates region by region as you walk. The world starts white, like a sheet of paper, and gets painted as you explore it. Each region has its own season, and the season changes what you can cross: water freezes in winter, dead leaves hide items in autumn. You travel with a team of creatures, who fight in real time when you meet a wild one: attacks, dodges, and blows that counter each other.</p>
@@ -154,7 +154,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 <figure><img src="automne.jpg" alt="A riverbank in autumn, a field, a cliff, pencil-sketched paper on the edges" loading="lazy"></figure>
 <figure><img src="hiver.jpg" alt="A region in winter under snow, bordered by the paper of a frontier" loading="lazy"></figure>
 <p><em>The same world, four regions and four seasons: the starting village in spring, a painter's camp, a riverbank in autumn, a frontier in winter. The white, pencil-sketched edges are the paper: what hasn't been painted yet.</em></p>
-<p>The game is splitted in "lands". Every land has a moat, which can be crossed using the right season, and you can cross by solving a dungeon containing puzzles.</p>
+<p>The game is split in "lands". Every land has a moat, which can be crossed using the right season, and you can cross by solving a dungeon containing puzzles.</p>
 <p>Every dungeon is generated: rooms connected to each others, several floors, enemies, pure logic puzzles... Finally, you have a boss and the end of a dungeon.</p>
 <p>Basically, it mixes some random generation using the "seed", procedurally generated puzzles and dungeons, which leads to millions of possibilities.</p>
 <p>After reaching all the previous limitations I have mentioned, I have decided to run toolsmith on the game, to find what is missing.</p>
@@ -199,9 +199,9 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 <pre><code class="language-bash">$ ska-console run tools/agent/warp.miniska w_room_10127_9882 11 8
 {&quot;ok&quot;: true, &quot;value&quot;: &quot;w_room_10127_9882 (11,8)&quot;, &quot;frames&quot;: 30}
 </code></pre>
-<p>This was not a lab yet, but the lab can't existing without proper tooling.</p>
+<p>This was not a lab yet, but the lab can't exist without proper tooling.</p>
 <h2>The lever: the reason behind a lab</h2>
-<p>As I previously stated, all about labs is about scalability and maintenance. It's in fact always tight to the time a feature takes to be completed and bug-proof, but time is scalability.</p>
+<p>As I previously stated, all about labs is about scalability and maintenance. It's in fact always tied to the time a feature takes to be completed and bug-proof, but time is scalability.</p>
 <p>The hard part of designing lab is knowing when you can identify one or when you don't have a clear way to identify what state to set.</p>
 <p>The easy part is usually implementing the state to set once you have identified it.</p>
 <p>Good thing about puzzles and dungeons is that they are pretty much "game-independent" pieces of code in the game.</p>
@@ -253,7 +253,7 @@ for t in d.things:
 <p>A last example: putting the battle system inside a dedicated lab is clearly a good use-case, you can set all the inputs, like the moveset, the objects and the creatures and play it deterministically. Being able to replicate battles helped me tuning the dodge system that was overpowered, and dragged down victories from 88% to 73% when a player dodges everything.</p>
 <p>You can use the lab as an oracle too, and make migrations of code or having a reference baseline for basically free.</p>
 <p>On the level 2 part of dungeon-lab (empty room with real physic, real player, and real map), a puzzle is solved in 0.3s, and 150 are solved in 9s in parallel. Over the 30 first dungeons, it allowed to find out some physics related bug-exploit that could solve the puzzle more easily than it should be able to.</p>
-<p>When I had to add a "storm random event" in the game, I did it on the side of another task. After 20 minutes, I noticed that the actual process what pretty slow. After 49 minutes of a full session, I felt something being wrong: an agent should be faster in implementing such an event in a game, there is nothing too complicated or content-heavy.</p>
+<p>When I had to add a "storm random event" in the game, I did it on the side of another task. After 20 minutes, I noticed that the actual process was pretty slow. After 49 minutes of a full session, I felt something being wrong: an agent should be faster in implementing such an event in a game, there is nothing too complicated or content-heavy.</p>
 <p>It turns out the session took 41 minutes of waiting from tool outputs over the 49 minutes.</p>
 <p>The check was basically "play the game, find a storm and check", which is both very unlikely and slow.</p>
 <p>By creating a lab, loading a specific state that led to a storm quickly, the checks went from 100s to 4s.</p>
@@ -303,7 +303,7 @@ for t in d.things:
 <p>I managed to replicate bugs this way, as over 133 cases started with different seeds, 132 were passing and 1 was legitimately failing because a random creature was in the middle of the start village, blocking the way.</p>
 <p>No flakiness possible anymore.</p>
 <h2>Costs and limitations</h2>
-<p>The only real cost that matters here is time: the time spend building a lab + executing the lab, vs the time spent without the lab.</p>
+<p>The only real cost that matters here is time: the time spent building a lab + executing the lab, vs the time spent without the lab.</p>
 <p>Tokens are negligible and scales well with lab reuse. In fact, it scales so well that at first usage it's almost always worth building it.</p>
 <p>I didn't measure everything, but here are 3 examples extracted from my agent sessions history:</p>
 <div class="table-wrap"><table>
@@ -339,7 +339,7 @@ for t in d.things:
 <p>To try the toolsmith skill, you can just type:</p>
 <pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/Scorbutics/agentic-toolsmith/main/install.sh | bash
 </code></pre>
-<p>And then, in your project, use <code>/toolsmith map</code> to draw the agent map of all the tooling required and already built around you project, and <code>/toolsmith task "..."</code> before a big feature that you think could involve a new lab / new tooling to be done.</p>
+<p>And then, in your project, use <code>/toolsmith map</code> to draw the agent map of all the tooling required and already built around your project, and <code>/toolsmith task "..."</code> before a big feature that you think could involve a new lab / new tooling to be done.</p>
 <p>Next post will talk about the lab theory, applied to the web projects: screens, database, network and APIs, where <code>motu</code>, a concrete example of generic UI lab project, helps the agentic loops a lot.</p>
 <hr />
 <p>The ska engine and the game project have been written by me and are written now by agents using Claude Code since November 2026.</p>
