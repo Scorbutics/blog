@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How games "cheat codes" were never about cheating but about testing.</title>
+<meta name="description" content="The lab theory: a game-oriented example.">
+<style>
+:root{
+  --bg:#fdfdfc; --fg:#1b2227; --muted:#5b676d; --rule:#dfe4e4; --code-bg:#f2f4f4;
+  --accent:#2a6fbf; --quote:#eef3f8;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12181b; --fg:#e2e8ea; --muted:#99a6ab; --rule:#2a353a; --code-bg:#1b2428;
+  --accent:#6aa8ee; --quote:#18232b;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 16px 4rem}
+.back,.section{font-size:.9rem}
+.section{color:var(--muted)}
+a{color:var(--accent)}
+h1{font-size:2rem;line-height:1.25;margin:1.2rem 0 .4rem}
+h2{font-size:1.45rem;line-height:1.3;margin:2.6rem 0 .8rem;padding-top:.4rem}
+h3{font-size:1.15rem;margin:2rem 0 .6rem}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:2rem}
+hr{border:0;border-top:1px solid var(--rule);margin:2.5rem 0}
+blockquote{margin:1.2rem 0;padding:.6rem 1rem;background:var(--quote);border-left:3px solid var(--accent);color:var(--muted)}
+blockquote p{margin:.3rem 0}
+code{font:.86em/1.5 ui-monospace,"IBM Plex Mono",Menlo,Consolas,monospace;background:var(--code-bg);padding:.1em .3em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--code-bg);padding:.9rem 1rem;border-radius:6px;overflow-x:auto;line-height:1.45}
+pre code{background:none;padding:0;overflow-wrap:normal;font-size:.82rem}
+.table-wrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;font-size:.88rem;min-width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--rule)}
+figure{margin:1.6rem 0 .4rem}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:6px}
+figure + p em{color:var(--muted);font-size:.92rem}
+li{margin:.25rem 0}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="/">← blog.bulgarelli.dev</a>
+<article>
+<h1>How games "cheat codes" were never about cheating but about testing.</h1>
+<p class="meta">Brice Bulgarelli · 12 December 2026</p>
+<p><em>(The lab theory: a game-oriented example)</em></p>
+<p>"Why does any of my dungeon puzzle is waiting for 30 parallel full runs of the game and taking hours to complete?"</p>
+<p>Yeah. Remember: AI persists. If it need to play your game a thousand hours to reach your specific state, it will. Will it pause and think "Hey, am I doing the good thing here or could I introduce a shortcut?"? That would be too easy, no, it never grasps your mind and the big picture! Is it a model limitation? Probably part of, and the harness too. This is one of my opening and part of my theory. But we are currently dealing with those issues daily, so we need a solution and understand why.</p>
+<h2>The pain</h2>
+<p>I have always wanted to create my own game engine. This is how my software engineering story started, as probably many of you reading this.</p>
+<p>It stayed like this for 8 years. Until... AI arrived.</p>
+<p>Going back, digging in the cemetery of my projects, and reviving this old engine was creating a painful conflict in my own body and mind: it was in a way, accepting that I have been defeated by AI on creating this engine and this game, knowing that despite I would sincerely be able to fill the last technical gaps by myself, I would have needed another whole life to do so and much more sacrifices.</p>
+<p>After this stage of acceptation, I finally started to use AI on my old abandonned homemade game engine "ska engine" that leaded to a creature catching game called "SmashAndDash".</p>
+<p>And at first it blew my mind.</p>
+<h2>The acceptation - how AI can do things that you will never be able to, and that's fine</h2>
+<p>Humans have taste, wills, wishes, experience, intuition, and most importantly, creativity.</p>
+<p>AI is your autonomous pen that draws everything you want to, but by construction, it can't judge the drawing.</p>
+<p>Do you know what AI is incredibly good for too?</p>
+<p>Persisting. Always. Consistently. In all directions.</p>
+<p>Ask AI to brew coffee using your laptop: if it's not aware that it cannot, it will persists, until it finds a way to bend the reality to make itself thinks it succeeded too. It can takes days and billions of spending in tokens. But it won't give up.</p>
+<p>The question is: is it a strength, or stupidity?</p>
+<h2>It is always about "state"</h2>
+<p>Let's get more concrete: I had specific bugs in my game engine that lead to weird behaviour appearing only on a second battle, after a first battle was finished.</p>
+<p>This is where everything started. Firstly, the agent had no other way than taking a screenshot of the whole screen to get feedback. Secondly, the agent had no way to dive / reach-in the game than faking inputs.</p>
+<p>Replicating a battle was terribly painful, and the agent never gave up. It's almost funny now, reading the transcripts of the session, realising that all of those game runs were wasted...</p>
+<p>Is it specific to the game industry? I don't think so. I think games are the perfect example of it, and how you can trick an agent doing nonsense easily with the current harnesses available out (Claude Code, Codex, Cursor...). But it's the same thing with a website, in a smaller measure.</p>
+<p>Everything is related to "state", and how stateful a run is needed. A game is all about state at a certain time, and incremental evolution.</p>
+<p>Let's think about this idea: if an agent was able to inject the exact piece of memory block in your process to reproduce your bug, why would it use any of the ?</p>
+<p>Just flash it in your process, run the game loop step once, snapshot the state back =&gt; that's it, you transformed your flow from a recurring mathematics system that needed all the N - 1 executions to a one that jumps directly to N.</p>
+<p>You don't REACH a state, you SET it.</p>
+<h2>What about cheat codes?</h2>
+<p>Is this idea new? No way. Game developers used to have a lot of similar tricks. There is nothing new in there.</p>
+<p>Back in the days, Konami Code is born around 1986 on the game "Gradius" on NES: his developer, Kazuhisa Hashimoto, thought that the game was too difficult to test it easily, so he gave him all the bonus in one easy manipulation.</p>
+<p>He set the state, and didn't reach it.</p>
+<p>"Doom" followed in 1993 with his famous <code>IDDQD</code> combination that gave invicibility (the famous god mode you can find in a lot of games now), <code>IDCLIP</code> to go through walls (also found under "noclip") and <code>IDCLEV</code> to jump to a specific level.</p>
+<p>"Quake" (and all Quake based games that made my childhood) did something I found really clever and powerful: they introduced the dev console under the key <code>~</code>.</p>
+<p>And those are only public-facing tools: even more technically creative ones are for example "Doom" demos that only records keys, and the fully deterministic engine would replay the game by a simple succession of timed keys. Extremely clever and cost efficient way to reproduce an exact game replay.</p>
+<p>Same for "Age of Empires" that brought the idea over network with its "lockstep": each network device simulate the game at the same step, only sending and receiving orders from the others.</p>
+<p>Emulators have snapshot systems. Level editors are built-in ways to create fastly new content...</p>
+<p>So basically: everything an agent needs already exists. But agentic development pushed the limit further: it has never been so easy and fast to generate content and code, so we must adapt the tooling to this volume and put guardrails too.</p>
+<p>=&gt; A text based interface where the agent can reach the game and use witnesses system as logs and display captures are an extremely efficient way to give power.</p>
+<h2>The lab, and how it crosses between cheat codes and the classic tests pyramid</h2>
+<p>As we said previously, a state can be obtained in 2 different ways: in a relative, incremental way - reached, and in an absolute way - set.</p>
+<p>An empty test room, a save of the game, an initial seed, are all ways to set a state.</p>
+<p>Creating a "lab" is the processus of transforming a relative processus of reaching a state into a one that allows it to be set.</p>
+<p>Parts of the mathematics follow exactly this: a recurring suite that is defined by <code>un+1 = un + (n + 1)</code> with <code>u0 = 0</code> needs <code>u999</code> to know <code>u1000</code>. But the actual explicit absolute form of this is <code>un = n(n + 1) / 2</code>, which is the exact explicit form that we want to obtain by creating a lab.</p>
+<p>Few rules out of it:</p>
+<ul>
+<li>A state is given, never earned. The Level 8 of a game is reached with a command, not by playing the 7 levels before it.</li>
+<li>Randomness is controlled (so, is not random anymore...), because we need explicit deterministic gates to build the guardrails in agentic development</li>
+<li>A lab is by definition, putting scalability back in your product (and actually, this is the main goal of it), as you don't need the previous states.</li>
+<li>A lab must fail-first, as you do with Test Driven-Development, otherwise it's too easy to build a lab that looks good and pass on every run without testing anything.</li>
+<li>The running app is only checking the wiring, becoming the only final end-to-end final check. Business rules and behaviour are checked inside labs.</li>
+<li>A lab must by definition be accessed easily by an agent, so it has to carry reach-in capabilities through text + code.</li>
+</ul>
+<p>Here is a concrete example below with a dungeon solver lab that I used in my game. this is where the line is crossed with the test pyramid, by describing the different flows of a dev iteration:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What you take from the game</th>
+<th>Example in the game</th>
+<th>What it proves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lab without the game</td>
+<td>Nothing: the rule and its data</td>
+<td>1,200 generated dungeons, walked as a graph</td>
+<td>The rule, across a whole population</td>
+</tr>
+<tr>
+<td>Lab inside the game</td>
+<td>The real engine, an empty room</td>
+<td>A puzzle set up and solved on foot in 0.3 s</td>
+<td>The piece, in the real engine</td>
+</tr>
+<tr>
+<td>Case</td>
+<td>The real game, from a given state</td>
+<td>Crossing a border's passages, from a restored save</td>
+<td>The wiring of a feature</td>
+</tr>
+<tr>
+<td>Full run</td>
+<td>Everything, and the state is earned</td>
+<td>A dungeon walked from entrance to exit</td>
+<td>That everything holds together</td>
+</tr>
+</tbody>
+</table></div>
+<p>You can notice that we are not talking about unit tests nor integration tests here. This is because unit tests / integration tests and end-to-end tests are talking about code-wise perspective, while we are talking about a state-wise perspective, so it does not map cleanly with the classic test pyramid.</p>
+<p>The first level checks a puzzle on a pure graph level. This is the base, and it can take huge load, like unit tests.</p>
+<p>The second level checks a puzzle on a game level. It is taking a bit more resources and could be a little more fragile, but it covers more.</p>
+<p>Then at the third level, we have the single use-case. 1 or 2 cases here maximum, it costs a lot to run and maintain.</p>
+<p>And finally, the last level is completely out of the lab notion. This step is done very sparcely, on CI runs or before a structural commit, and this is what you are actually doing manually when you are playing the game.</p>
+<p>This pyramid is "testing by property" and deterministic simulation like FoundationDB / TigerBeetle already use, so it's nothing new. It's just applied on a different axis: the state in a game engine. On a classic test pyramid, the second-level lab is already an integration test, but our scale is different, it sorts states by their capability to be obtained vs to be earned.</p>
+<p>What is really new: agentic development context. A human team has self-conciousness about time constraints and therefore builds lowest levels before adding top level tests. That's why you always have to build "fail-fast" test first.</p>
+<p>Agents does not have this, they just build things and keep building on top, because harnesses are made to build more and more features, not a whole factory system that will be able to bring scalability and maintenability as primary goal over content.</p>
+<p>Your agent will run the game 10 times for a small text issue instead of triggering the dialog directly.</p>
+<p>I have built a skill (agentic-toolsmith) that brings a full map view of all the toolings that are made and might be missings around any project, from game to web. It helps on building them right after. This skill is deeply rooted with the lab notion.</p>
+<h2>A concrete use-case: short preview of my game</h2>
+<p>Let's be descriptive, briefly:</p>
+<p>It's a top-down game, in an open world generated from a seed for each save, and almost infinite: it generates region by region as you walk. The world starts white, like a sheet of paper, and gets painted as you explore it. Each region has its own season, and the season changes what you can cross: water freezes in winter, dead leaves hide items in autumn. You travel with a team of creatures, who fight in real time when you meet a wild one: attacks, dodges, and blows that counter each other.</p>
+<figure><img src="printemps.jpg" alt="The starting village in spring: houses, a cobbled path, tall grass" loading="lazy"></figure>
+<figure><img src="campement.jpg" alt="A painter's camp in a meadow, surrounded by paper still blank" loading="lazy"></figure>
+<figure><img src="automne.jpg" alt="A riverbank in autumn, a field, a cliff, pencil-sketched paper on the edges" loading="lazy"></figure>
+<figure><img src="hiver.jpg" alt="A region in winter under snow, bordered by the paper of a frontier" loading="lazy"></figure>
+<p><em>The same world, four regions and four seasons: the starting village in spring, a painter's camp, a riverbank in autumn, a frontier in winter. The white, pencil-sketched edges are the paper: what hasn't been painted yet.</em></p>
+<p>The game is splitted in "lands". Every land has a moat, which can be crossed using the right season, and you can cross by solving a dungeon containing puzzles.</p>
+<p>Every dungeon is generated: rooms connected to each others, several floors, enemies, pure logic puzzles... Finally, you have a boss and the end of a dungeon.</p>
+<p>Basically, it mixes some random generation using the "seed", procedurally generated puzzles and dungeons, which leads to millions of possibilities.</p>
+<p>After reaching all the previous limitations I have mentioned, I have decided to run toolsmith on the game, to find what is missing.</p>
+<p>The toolsmith output basically said:</p>
+<blockquote>
+<p>"The running game is out of reach: it always loads the repo's save, tracked by git, and every launch writes into it. Its logs land at the root of the repo, an error opens a modal dialog, and nothing can teleport the player, start a battle or take a screenshot, except a human at the keyboard."</p>
+</blockquote>
+<p>No dev console, no warp, no remote evaluation, no way to snapshot / restore... Also, the game was not safely multi-worktree compatible.</p>
+<p>After discussing with the agent about the map, following toolsmith recommendations, I ended-up setting the following basis:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>The ancestor</th>
+<th>For the agent</th>
+<th>Verified by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Save states</td>
+<td>Each game in its own folder, started from a copy of the save</td>
+<td>The md5 of the repo's saves, identical before and after a game</td>
+</tr>
+<tr>
+<td>Quake's console</td>
+<td>Script evaluated in the running game, with a reply in text</td>
+<td>The doctor, which calls every tool against the real game, in CI too</td>
+</tr>
+<tr>
+<td>IDCLEV, god mode</td>
+<td>A command to teleport, start a battle, set up the team</td>
+<td>An 82 s battle played end to end without pressing a key</td>
+</tr>
+<tr>
+<td>Doom's demos</td>
+<td>A seed and a fixed time step</td>
+<td>Two battles replayed: 968 identical trace lines</td>
+</tr>
+</tbody>
+</table></div>
+<p>It added concrete tooling, for example a way to warp anywhere:</p>
+<pre><code class="language-bash">$ ska-console run tools/agent/warp.miniska w_room_10127_9882 11 8
+{&quot;ok&quot;: true, &quot;value&quot;: &quot;w_room_10127_9882 (11,8)&quot;, &quot;frames&quot;: 30}
+</code></pre>
+<p>This was not a lab yet, but the lab can't existing without proper tooling.</p>
+<h2>The lever: the reason behind a lab</h2>
+<p>As I previously stated, all about labs is about scalability and maintenance. It's in fact always tight to the time a feature takes to be completed and bug-proof, but time is scalability.</p>
+<p>The hard part of designing lab is knowing when you can identify one or when you don't have a clear way to identify what state to set.</p>
+<p>The easy part is usually implementing the state to set once you have identified it.</p>
+<p>Good thing about puzzles and dungeons is that they are pretty much "game-independent" pieces of code in the game.</p>
+<p>A "bad" lab would be to design a specific battle state with specific creatures because you set a very specific state that can't be transposed easily to what you will find in game (if a lab is based on a state that is too specific, there is a high chance it's not worth it as no player will encounter it).</p>
+<p>Back to the puzzles example, here are the rules that made a lab worth it:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What is checked, without launching the game</th>
+<th>Volume</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All dungeons can be finished, without any way around</td>
+<td>1,200 dungeons in 26 s</td>
+</tr>
+<tr>
+<td>No leak on world borders, and all regions reachable</td>
+<td>200 worlds in 1.5 min</td>
+</tr>
+<tr>
+<td>Between-land puzzles, in different positions and seasons</td>
+<td>110 puzzles from 24 worlds in 35 s</td>
+</tr>
+<tr>
+<td>Script boss fights, start, endings with a fake engine</td>
+<td>0.04 s</td>
+</tr>
+<tr>
+<td>Balancing the battles using test players profiles (attacker, dodger, punisher...)</td>
+<td>720 battles in 5 min</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-python"># tools/dungeon-lab (excerpt)
+for t in d.things:
+    if t.what in CLOSING:  # a door, an obstacle, a gate
+        step = next(s for s in d.steps if d.steps[s] is t)
+        # the side of the door you arrive from (W, A, S, D: up, left, down, right)
+        dx, dy = {&quot;W&quot;: (0, -1), &quot;S&quot;: (0, 1), &quot;A&quot;: (-1, 0), &quot;D&quot;: (1, 0)}[d.sides[step]]
+        # the door closed (plus gates, bars), the dungeon flooded from the entrance, diagonals included
+        if (t.floor, t.x + dx, t.y + dy) in flood(d, {(t.floor, t.x, t.y)} | bars, True):
+            wrong.append(f&quot;{t} can be walked around&quot;)
+</code></pre>
+<p>This sped up the dungeon creation by an order of magnitude, and found that some puzzles could be bypassed by the player.</p>
+<p>Another lab I had to build: in-game, the moat is removed sometimes by interacting with a specific stone.</p>
+<p>When starting the lab that replicates and ensure all the borders are connected correctly together (so it's another lab), on 190 worlds, over 110 had a stone placed on an unreachable position =&gt; I or an agent would have to play 190 different worlds to reach this kind of statistics!</p>
+<p>A last example: putting the battle system inside a dedicated lab is clearly a good use-case, you can set all the inputs, like the moveset, the objects and the creatures and play it deterministically. Being able to replicate battles helped me tuning the dodge system that was overpowered, and dragged down victories from 88% to 73% when a player dodges everything.</p>
+<p>You can use the lab as an oracle too, and make migrations of code or having a reference baseline for basically free.</p>
+<p>On the level 2 part of dungeon-lab (empty room with real physic, real player, and real map), a puzzle is solved in 0.3s, and 150 are solved in 9s in parallel. Over the 30 first dungeons, it allowed to find out some physics related bug-exploit that could solve the puzzle more easily than it should be able to.</p>
+<p>When I had to add a "storm random event" in the game, I did it on the side of another task. After 20 minutes, I noticed that the actual process what pretty slow. After 49 minutes of a full session, I felt something being wrong: an agent should be faster in implementing such an event in a game, there is nothing too complicated or content-heavy.</p>
+<p>It turns out the session took 41 minutes of waiting from tool outputs over the 49 minutes.</p>
+<p>The check was basically "play the game, find a storm and check", which is both very unlikely and slow.</p>
+<p>By creating a lab, loading a specific state that led to a storm quickly, the checks went from 100s to 4s.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Before</th>
+<th>After</th>
+<th>What was still being earned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Climbing back</td>
+<td>16 s</td>
+<td>2 s</td>
+<td>Prevented the region generation on every case and used a single generation as a starting save</td>
+</tr>
+<tr>
+<td>Room of a puzzle in another region</td>
+<td>13 s</td>
+<td>2 s</td>
+<td></td>
+</tr>
+<tr>
+<td>Check the farthest borders</td>
+<td>15 s</td>
+<td>5 s</td>
+<td></td>
+</tr>
+<tr>
+<td>Going from a land to another through a passage</td>
+<td></td>
+<td>5 times faster</td>
+<td>Manual walking path instead of asking for it in-game</td>
+</tr>
+</tbody>
+</table></div>
+<p>Today, over 292 of those game tests are run on 2.5s as a median. Full runs are pretty uncommon and do not gate the features anymore.</p>
+<p>In fact, full runs are in general more costly, more fragile and less reliable than the lab-oriented tests, as the cases using a lab depends only on what they are responsible for, not the game size nor content.</p>
+<h2>Scale, scale scale the agents!</h2>
+<p>This lower consumption testing also unlocks parallel agentic development over the game.</p>
+<p>It needed a bit of adaptation: each lab execution is in its own folder, has its own logs, and its own virtual screen (headless window).</p>
+<p>It also implied to switch to a completely deterministic game engine, where before it depended on the time (CPU can have any load so it creates randomness and drift), I had to implement a similar system as the lockstep of "Age of Empires" in my engine.</p>
+<p>After having this lockstep implemented, we can replay now a whole game any number of time with the exact same results, whatever the machine load.</p>
+<p>I managed to replicate bugs this way, as over 133 cases started with different seeds, 132 were passing and 1 was legitimately failing because a random creature was in the middle of the start village, blocking the way.</p>
+<p>No flakiness possible anymore.</p>
+<h2>Costs and limitations</h2>
+<p>The only real cost that matters here is time: the time spend building a lab + executing the lab, vs the time spent without the lab.</p>
+<p>Tokens are negligible and scales well with lab reuse. In fact, it scales so well that at first usage it's almost always worth building it.</p>
+<p>I didn't measure everything, but here are 3 examples extracted from my agent sessions history:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Built in</th>
+<th>What it replaced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Storm cases played on already running games</td>
+<td>About 20 min</td>
+<td>24 min in 1 session replaying the same scenario (100 s / try, 4 s after)</td>
+</tr>
+<tr>
+<td>World gen. references, chunks and cached</td>
+<td>About 20 min</td>
+<td>25 min for every full pass (6.5 min after, 0.1 s when no changes)</td>
+</tr>
+<tr>
+<td>Script test: the rooftop battle</td>
+<td>About 3 min</td>
+<td>3 acts replayed in real games at every check (0.04 s after)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Conclusion: big win overall.</p>
+<p>Another limitation: this has been done on one gaming project, from one author - me. So it does not mean it works anytime, everywhere. It is probably very different when you use already proven engines that have all the tooling like Godot / Unity / Unreal Engine... But just understand the principles underneath.</p>
+<p>So setting up a lab clearly implies to have a certain shape in your project. It is a hard requirement and a kind of limitation.</p>
+<p>Note that the notion of "lab" comes from another project which is a web-based one though, so it's not a particular issue you will face only with gaming or real-time state-heavy development, it's something that you can find at different levels.</p>
+<p>To try the toolsmith skill, you can just type:</p>
+<pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/Scorbutics/agentic-toolsmith/main/install.sh | bash
+</code></pre>
+<p>And then, in your project, use <code>/toolsmith map</code> to draw the agent map of all the tooling required and already built around you project, and <code>/toolsmith task "..."</code> before a big feature that you think could involve a new lab / new tooling to be done.</p>
+<p>Next post will talk about the lab theory, applied to the web projects: screens, database, network and APIs, where <code>motu</code>, a concrete example of generic UI lab project, helps the agentic loops a lot.</p>
+<hr />
+<p>The ska engine and the game project have been written by me and are written now by agents using Claude Code since November 2026.</p>
+<p>Toolsmith and motu are completely written using AI assistance.</p>
+<p>This article does not contain any AI-assisted generation and is purely my writing.</p>
+</article>
+<footer><a href="/">← Back to the blog</a></footer>
+</main>
+</body>
+</html>
